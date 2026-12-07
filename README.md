@@ -105,6 +105,7 @@ npm run build      # 产物在 web\dist
 |---|---|---|
 | GET | `/api/health` | 健康检查 |
 | POST | `/api/auth/login` | 登录，返回令牌 |
+| POST | `/api/auth/change-password` | 登录用户修改自己的密码 |
 | GET | `/api/certificates?status=pending_college` | 申请列表（可按状态筛选） |
 | POST | `/api/certificates` | 辅导员填报学籍信息（含身份证格式校验） |
 | GET | `/api/certificates/:id` | 申请详情（含两级审核记录） |

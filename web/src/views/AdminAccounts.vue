@@ -2,8 +2,9 @@
 import { ref, computed, onMounted } from 'vue';
 import api from '../api';
 
-const ROLE_LABELS = { college: '二级学院老师', academic: '教务处老师' };
+const ROLE_LABELS = { counselor: '辅导员', college: '二级学院老师', academic: '教务处老师' };
 const ROLE_OPTIONS = [
+  ['counselor', '辅导员'],
   ['college', '二级学院老师'],
   ['academic', '教务处老师'],
 ];
@@ -94,7 +95,7 @@ function emptyRow() {
     name: '',
     username: '',
     password: '',
-    role: activeRole.value === 'academic' ? 'academic' : 'college',
+    role: ['counselor', 'college', 'academic'].includes(activeRole.value) ? activeRole.value : 'college',
   };
 }
 
@@ -140,7 +141,7 @@ onMounted(load);
     <div class="page-head">
       <div>
         <h1>账号管理</h1>
-        <p class="sub">批量新增或删除二级学院老师、教务处老师账号</p>
+        <p class="sub">批量新增或删除辅导员、二级学院老师、教务处老师账号</p>
       </div>
       <div class="page-head-actions">
         <button class="btn" @click="openModal">
@@ -153,6 +154,7 @@ onMounted(load);
     <div class="toolbar">
       <div class="tabs">
         <button :class="['tab', { active: activeRole === '' }]" @click="switchRole('')">全部</button>
+        <button :class="['tab', { active: activeRole === 'counselor' }]" @click="switchRole('counselor')">辅导员</button>
         <button :class="['tab', { active: activeRole === 'college' }]" @click="switchRole('college')">二级学院老师</button>
         <button :class="['tab', { active: activeRole === 'academic' }]" @click="switchRole('academic')">教务处老师</button>
       </div>

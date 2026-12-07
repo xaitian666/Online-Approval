@@ -6,7 +6,7 @@ import { asyncHandler } from '../async-handler.js';
 const router = Router();
 router.use(authMiddleware, requireRole('admin'));
 
-const MANAGEABLE_ROLES = ['college', 'academic'];
+const MANAGEABLE_ROLES = ['counselor', 'college', 'academic'];
 
 // GET /api/admin/users?role=college&keyword=张  账号列表
 router.get('/users', asyncHandler(async (req, res) => {
@@ -33,7 +33,7 @@ router.get('/users', asyncHandler(async (req, res) => {
   res.json(rows);
 }));
 
-// POST /api/admin/users/batch  批量新增二级学院/教务处账号
+// POST /api/admin/users/batch  批量新增辅导员/二级学院/教务处账号
 router.post('/users/batch', asyncHandler(async (req, res) => {
   const list = Array.isArray(req.body?.users) ? req.body.users : [];
   if (!list.length) return res.status(400).json({ error: '请至少填写一条账号信息' });
@@ -62,7 +62,7 @@ router.post('/users/batch', asyncHandler(async (req, res) => {
       continue;
     }
     if (!MANAGEABLE_ROLES.includes(role)) {
-      failed.push({ username, error: `${rowLabel}：角色只能是二级学院老师或教务处老师` });
+      failed.push({ username, error: `${rowLabel}：角色只能是辅导员、二级学院老师或教务处老师` });
       continue;
     }
 
@@ -85,7 +85,7 @@ router.post('/users/batch', asyncHandler(async (req, res) => {
   res.json({ created_count: created.length, created, failed_count: failed.length, failed });
 }));
 
-// DELETE /api/admin/users/batch  批量删除二级学院/教务处账号（软删除，保留审核历史）
+// DELETE /api/admin/users/batch  批量删除辅导员/二级学院/教务处账号（软删除，保留审核历史）
 router.delete('/users/batch', asyncHandler(async (req, res) => {
   const rawIds = Array.isArray(req.body?.ids) ? req.body.ids : [];
   const ids = [...new Set(rawIds.map(Number).filter((n) => Number.isInteger(n) && n > 0))];

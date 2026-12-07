@@ -25,6 +25,11 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/account/password',
+    component: () => import('./views/ChangePassword.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
     path: '/admin/accounts',
     component: () => import('./views/AdminAccounts.vue'),
     meta: { requiresAuth: true, roles: ['admin'] },
